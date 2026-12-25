@@ -1,0 +1,64 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "AgentFlow: Install dependencies",
+      "detail": "pip install -r requirements.txt (run once)",
+      "type": "shell",
+      "command": "python -m pip install -r requirements.txt",
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": []
+    },
+    {
+      "label": "AgentFlow: Run app",
+      "detail": "Start the Flask server on http://127.0.0.1:5100",
+      "type": "shell",
+      "command": "python app.py",
+      "options": { "cwd": "${workspaceFolder}" },
+      "isBackground": true,
+      "problemMatcher": {
+        "owner": "agentflow",
+        "pattern": { "regexp": "^$" },
+        "background": {
+          "activeOnStart": true,
+          "beginsPattern": "Multi-Agent Workflow Automation",
+          "endsPattern": "Running on http://127.0.0.1:5100"
+        }
+      }
+    },
+    {
+      "label": "Streamlit: Run app",
+      "detail": "streamlit run streamlit_app.py on http://localhost:8501",
+      "type": "shell",
+      "command": "python -m streamlit run streamlit_app.py --server.port 8501",
+      "options": { "cwd": "${workspaceFolder}" },
+      "isBackground": true,
+      "problemMatcher": {
+        "owner": "agentflow-streamlit",
+        "pattern": { "regexp": "^$" },
+        "background": {
+          "activeOnStart": true,
+          "beginsPattern": "You can now view your Streamlit app",
+          "endsPattern": "Local URL: http://localhost:8501"
+        }
+      }
+    },
+    {
+      "label": "AgentFlow: Smoke test",
+      "detail": "End-to-end test: run -> approval gate -> approve -> download",
+      "type": "shell",
+      "command": "python docs/smoke_test.py",
+      "options": { "cwd": "${workspaceFolder}" },
+      "group": { "kind": "test", "isDefault": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "AgentFlow: Regenerate PDFs",
+      "detail": "Rebuild the main guide + step-by-step guide PDFs",
+      "type": "shell",
+      "command": "python docs/generate_pdf.py; python docs/generate_stepbystep_pdf.py",
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": []
+    }
+  ]
+}

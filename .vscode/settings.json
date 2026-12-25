@@ -1,0 +1,10 @@
+{
+  "python.terminal.activateEnvironment": true,
+  "python.analysis.typeCheckingMode": "basic",
+  "editor.formatOnSave": false,
+  "files.associations": {
+    "*.md": "markdown"
+  },
+  "terminal.integrated.cwd": "${workspaceFolder}",
+  "workbench.startupEditor": "none"
+}

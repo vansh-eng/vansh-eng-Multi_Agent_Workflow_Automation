@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Multi-Agent Workflow Automation</title>
+<meta name="description" content="Six specialised AI agents — Planner, Researcher, Analyst, Writer, Verifier and Executor — collaborate on a goal through a live, transparent pipeline with a human approval gate.">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🤖</text></svg>">
+</head>
+<body>
+<div class="bg-anim" aria-hidden="true"><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span><div class="grid-overlay"></div></div>
+
+<header class="topbar">
+  <button id="menuBtn" class="icon-btn only-mobile" aria-label="Toggle menu">☰</button>
+  <div class="brand"><span class="logo">🤖</span><div><strong>AgentFlow</strong><small>Multi-Agent Workflow Automation</small></div></div>
+  <div class="top-actions">
+    <span class="pill live-pill"><span class="dot"></span> Live pipeline</span>
+  </div>
+</header>
+
+<div class="layout">
+  <!-- ============ SIDEBAR ============ -->
+  <aside id="sidebar" class="sidebar">
+    <nav>
+      <p class="side-h">WORKSPACE</p>
+      <a class="side-link active" href="#builder">🧩 Workflow Builder</a>
+      <a class="side-link" href="#pipeline">🕸️ Live Pipeline</a>
+      <a class="side-link" href="#output">📄 Output</a>
+      <a class="side-link" href="#history">🕘 Run History</a>
+      <p class="side-h">THE TEAM</p>
+      <div id="sideAgents"></div>
+      <div class="side-card">
+        <strong>How it works</strong>
+        <p>Planner → Researcher → Analyst → Writer → Verifier → <em>you approve</em> → Executor. Deterministic orchestration, agentic steps.</p>
+        <a href="/guide.pdf" class="mini-link" id="pdfLink" download="Multi-Agent_Workflow_Automation_Guide.pdf">📘 Full guide (PDF) ↓</a>
+      </div>
+    </nav>
+  </aside>
+
+  <main class="main">
+    <!-- ============ HERO / KPI ============ -->
+    <section class="hero reveal">
+      <div>
+        <h1>One goal in.<br><span class="grad">A finished deliverable out.</span></h1>
+        <p>Six specialised agents collaborate on your goal — researching, analysing, writing and independently verifying — with a human approval gate before anything is finalised. Watch every step live.</p>
+      </div>
+      <div class="kpis">
+        <div class="kpi"><span class="kpi-n" data-count="6">0</span><span>Specialised agents</span></div>
+        <div class="kpi"><span class="kpi-n" data-count="4">0</span><span>Workflow templates</span></div>
+        <div class="kpi"><span class="kpi-n" data-count="7">0</span><span>Quality checks</span></div>
+        <div class="kpi"><span class="kpi-n accent" id="kpiRuns">0</span><span>Your runs</span></div>
+      </div>
+    </section>
+
+    <!-- ============ BUILDER ============ -->
+    <section id="builder" class="card reveal">
+      <div class="card-head"><h2>🧩 Workflow Builder</h2><span class="hint">Pick a template, describe the goal, launch the team.</span></div>
+      <div id="templates" class="tpl-grid" role="radiogroup" aria-label="Workflow template"></div>
+      <label class="fld"><span>Your goal</span>
+        <textarea id="goal" rows="3" placeholder="e.g. Find software internships at Delhi NCR startups and draft outreach emails for the best-fit companies"></textarea>
+      </label>
+      <div class="row3">
+        <label class="fld"><span>Audience</span>
+          <select id="audience"><option>Recruiters / Hiring managers</option><option>General readers</option><option>Students &amp; freshers</option><option>Business executives</option><option>Customers</option></select></label>
+        <label class="fld"><span>Tone</span>
+          <select id="tone"><option>Professional</option><option>Friendly</option><option>Concise</option><option>Persuasive</option><option>Technical</option></select></label>
+        <label class="fld"><span>Complexity <b id="cxVal">3/5</b></span>
+          <input type="range" id="complexity" min="1" max="5" value="3"></label>
+      </div>
+      <div class="btn-row">
+        <button id="runBtn" class="btn primary">🚀 Run workflow</button>
+        <button id="exampleBtn" class="btn ghost">✨ Try an example</button>
+        <span id="formErr" class="err" role="alert"></span>
+      </div>
+    </section>
+
+    <!-- ============ PIPELINE ============ -->
+    <section id="pipeline" class="card reveal">
+      <div class="card-head"><h2>🕸️ Live Pipeline</h2>
+        <span class="hint" id="runStatus">Idle — start a run to watch the team work.</span></div>
+      <div class="progress-wrap"><div id="progressBar" class="progress"></div><span id="progressTxt">0%</span></div>
+      <div id="agentGrid" class="agent-grid"></div>
+      <div class="terminal-head"><span>● ● ● &nbsp;live log</span><button id="clearLog" class="mini-btn">Clear</button></div>
+      <div id="log" class="terminal" aria-live="polite"></div>
+    </section>
+
+    <!-- ============ OUTPUT ============ -->
+    <section id="output" class="card reveal">
+      <div class="card-head"><h2>📄 Output</h2>
+        <div class="btn-row tight">
+          <button id="approveBtn" class="btn success" disabled>✅ Approve &amp; Execute</button>
+          <button id="downloadBtn" class="btn ghost" disabled>⬇ Download .md</button>
+        </div></div>
+      <div class="tabs" role="tablist">
+        <button class="tab active" data-tab="result">Result</button>
+        <button class="tab" data-tab="agents">Agent outputs</button>
+        <button class="tab" data-tab="verify">Verifier</button>
+        <button class="tab" data-tab="metrics">Metrics</button>
+      </div>
+      <div id="tab-result" class="tabpane"><div id="resultPane" class="empty">Run a workflow and approve it — the final deliverable will appear here, nicely formatted.</div></div>
+      <div id="tab-agents" class="tabpane hidden"><div id="agentOutputs" class="empty">Per-agent structured outputs will appear here.</div></div>
+      <div id="tab-verify" class="tabpane hidden"><div id="verifyPane" class="empty">Shield's quality checks will appear here.</div></div>
+      <div id="tab-metrics" class="tabpane hidden">
+        <div class="metrics-grid">
+          <div><h3>Time per agent (ms)</h3><canvas id="msChart" width="520" height="220"></canvas></div>
+          <div class="score-box"><h3>Quality score</h3><div id="scoreRing" class="score-ring">–</div><p id="scoreNote">No run yet.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ HISTORY ============ -->
+    <section id="history" class="card reveal">
+      <div class="card-head"><h2>🕘 Run History</h2><button id="refreshHist" class="btn ghost small">↻ Refresh</button></div>
+      <div id="historyList" class="empty">No runs yet — yours will be saved here (SQLite) and survive restarts.</div>
+    </section>
+
+    <footer>AgentFlow · Planner → Researcher → Analyst → Writer → Verifier → <strong>you</strong> → Executor · Built with Flask + vanilla JS/CSS · See the PDF guide for the full explanation.</footer>
+  </main>
+</div>
+
+<div id="toast" class="toast" role="status"></div>
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
