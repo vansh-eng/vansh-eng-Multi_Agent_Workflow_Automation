@@ -37,10 +37,32 @@ explanation of everything (architecture, agents, patterns, tech stack, UI,
 security, testing) is in **`Multi-Agent_Workflow_Automation_Guide.pdf`** in
 this folder.
 
+## Streamlit version (deploy free to Streamlit Cloud)
+
+`streamlit_app.py` is a native Streamlit version reusing the same six agents
+from `core/agents.py` (approval gate via `st.session_state`).
+
+**Run locally:**
+```
+pip install -r requirements.txt
+streamlit run streamlit_app.py
+```
+Open http://localhost:8501  (or in VS Code: *Tasks: Run Task → Streamlit: Run app*)
+
+**Deploy to Streamlit Community Cloud:**
+1. Push this folder to a **public** GitHub repository.
+2. Go to https://cloud.streamlit.io → sign in with GitHub → **New app**.
+3. Select your repo/branch, set main file to **`streamlit_app.py`** → **Deploy**.
+4. You get a shareable `*.streamlit.app` URL in ~2 minutes. No secrets/API keys needed.
+
+Note: Streamlit Cloud's filesystem is ephemeral, so run history is kept in
+session state only (not the Flask app's SQLite `runs.db`).
+
 ## Structure
 
 ```
 app.py                  Flask entry point + REST API
+streamlit_app.py        Streamlit version (Streamlit Cloud-ready)
 core/agents.py          The six agents (single-responsibility, typed I/O)
 core/workflows.py       Templates + deterministic orchestrator + SQLite store
 templates/index.html    Page
