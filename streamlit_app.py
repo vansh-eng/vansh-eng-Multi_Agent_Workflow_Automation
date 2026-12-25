@@ -13,9 +13,16 @@ How it maps to the Flask version:
   - History is kept in session_state only (Streamlit Cloud filesystem is
     ephemeral, so runs.db is intentionally not used here).
 """
+import os
+import sys
 from pathlib import Path
 
 import streamlit as st
+
+# Streamlit Cloud does not always put the app folder on sys.path, which
+# breaks "from core.agents import ..." there (it works locally from the
+# project folder). Anchor imports to this file's own directory.
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 from core.agents import AGENTS, AGENT_IDS, RUNNERS
 from core.workflows import TEMPLATES, TEMPLATE_MAP
