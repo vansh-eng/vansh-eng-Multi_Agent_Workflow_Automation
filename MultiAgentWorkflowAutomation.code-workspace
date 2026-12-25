@@ -1,0 +1,18 @@
+{
+  "folders": [
+    {
+      "name": "AgentFlow - Multi-Agent Workflow Automation",
+      "path": "."
+    }
+  ],
+  "settings": {
+    "python.terminal.activateEnvironment": true,
+    "terminal.integrated.cwd": "${workspaceFolder}"
+  },
+  "extensions": {
+    "recommendations": [
+      "ms-python.python",
+      "ms-python.vscode-pylance"
+    ]
+  }
+}
